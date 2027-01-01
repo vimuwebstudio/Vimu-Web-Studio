@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+const links = [["Home","/"],["Services","/services"],["Our Projects","/projects"],["Pricing","/pricing"],["About","/about"],["Contact","/contact"]];
+export function SiteHeader(){ const [open,setOpen]=useState(false); return <header className="site-header"><a className="brand" href="/"><span className="brand-mark"><img src="/vimu-mark.png" alt="Vimu Web Studio"/></span><span>VIMU <b>WEB STUDIO</b><small>DESIGN · DEVELOP · GROW</small></span></a><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button><nav className={open?"nav-links open":"nav-links"}>{links.map(([label,url])=><a key={url} href={url} onClick={()=>setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/contact" onClick={()=>setOpen(false)}>Let&apos;s Talk <ArrowUpRight size={16}/></a></nav></header> }
+export function SiteFooter(){return <footer className="footer"><div className="section-wrap footer-inner"><a className="brand" href="/"><span className="brand-mark"><img src="/vimu-mark.png" alt="Vimu Web Studio logo"/></span><span>VIMU <b>WEB STUDIO</b><small>DESIGN · DEVELOP · GROW</small></span></a><span>© {new Date().getFullYear()} Vimu Web Studio. Built with purpose.</span></div></footer>}
+export function PageFrame({children}:{children:React.ReactNode}){return <><SiteHeader/>{children}<SiteFooter/></>}
+export function PageIntro({eyebrow,title,accent,description}:{eyebrow:string,title:string,accent:string,description:string}){return <div className="page-intro"><div className="eyebrow">{eyebrow}</div><h1>{title}<br/><span>{accent}</span></h1><p>{description}</p></div>}
